@@ -14,7 +14,7 @@ export default function Home({ query, searchCount }) {
   const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(0);
 
-  const limit = 20;
+  const limit = 20; 
 
   useEffect(() => {
     setPage(0);
@@ -30,6 +30,7 @@ export default function Home({ query, searchCount }) {
       let data = [];
 
       if (query.trim()) {
+
         const searchData = await searchArtworks(query, filter === "image");
         const allIds = searchData.objectIDs || [];
         setTotalPages(Math.ceil(searchData.total / limit));
@@ -56,6 +57,7 @@ export default function Home({ query, searchCount }) {
         data = results.slice(0, limit);
 
       } else {
+
         const searchData = filter === "image"
           ? await searchArtworks("painting", true)
           : await searchArtworks("painting", false);
@@ -69,7 +71,7 @@ export default function Home({ query, searchCount }) {
 
       setArtworks(data);
     } catch (error) {
-      console.error("加载错误：", error);
+      console.error("error: ", error);
     } finally {
       setLoading(false);
     }
