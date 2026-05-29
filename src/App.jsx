@@ -1,55 +1,60 @@
 import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Detail from "./pages/Detail";
 import Header from "./components/Header";
 import Favorites from "./pages/Favorites";
-import { searchArtworks, getArtworkById } from "./api/api";
+
 import "./App.css";
 
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [hasImages, setHasImages] = useState(true);
-  const [artworks, setArtworks] = useState([]);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSearch(e) {
+  // 搜索文字
+  const [query, setQuery] = useState("");
+
+  // 搜索次数
+  const [searchCount, setSearchCount] = useState(0);
+
+  function handleSearch(e) {
     e.preventDefault();
 
-    if (!query.trim()) return;
-
-    setLoading(true);
-    setArtworks([]);
-
-    const data = await searchArtworks(query, hasImages);
-    const ids = data.objectIDs ? data.objectIDs.slice(0, 20) : [];
-
-    const results = await Promise.all(
-      ids.map((id) => getArtworkById(id))
-    );
-
-    setArtworks(results);
-    setLoading(false);
+    setSearchCount((prev) => prev + 1);
   }
 
   return (
     <BrowserRouter>
+
       <Header
         query={query}
         setQuery={setQuery}
         handleSearch={handleSearch}
-        hasImages={hasImages}
-        setHasImages={setHasImages}
       />
 
       <Routes>
+
         <Route
           path="/"
-          element={<Home artworks={artworks} loading={loading} />}
+          element={
+            <Home
+              query={query}
+              searchCount={searchCount}
+            />
+          }
         />
-        <Route path="/artwork/:id" element={<Detail />} />
-        <Route path="/favorites" element={<Favorites />} />
+
+        <Route
+          path="/artwork/:id"
+          element={<Detail />}
+        />
+
+        <Route
+          path="/favorites"
+          element={<Favorites />}
+        />
+
       </Routes>
+
     </BrowserRouter>
   );
 }

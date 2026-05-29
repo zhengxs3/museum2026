@@ -1,26 +1,25 @@
-import React from "react";
+import { useNavigate } from "react-router-dom";
+
 import "./header.css";
 
 export default function SearchBar({
   value,
   onChange,
   onSubmit,
-  hasImages,
-  setHasImages,
 }) {
+
+  const navigate = useNavigate();
+
   return (
-    <form onSubmit={onSubmit} className="search-form">
+
+    <form className="search-form"
+      onSubmit={(e) => {
+        onSubmit(e);
+        navigate("/");
+      }}
+    >
+
       <div className="google-search-box">
-
-        <div
-          className="image-toggle"
-          onClick={() =>
-            setHasImages(!hasImages)
-          }
-        >
-          {hasImages ? "🖼️" : "🚫"}
-        </div>
-
         <input
           type="text"
           placeholder="Rechercher une oeuvre ..."
@@ -33,7 +32,9 @@ export default function SearchBar({
         <button type="submit">
           🔍
         </button>
+
       </div>
+
     </form>
   );
 }

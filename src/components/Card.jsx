@@ -15,7 +15,9 @@ export default function Card({ artwork }) {
           alt={artwork.title}
         />
       ) : (
-        <div className="no-image">Pas d'image</div>
+        <div className="no-image">
+          Pas d'image
+        </div>
       )}
 
       <h3>{artwork.title}</h3>
