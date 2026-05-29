@@ -1,21 +1,47 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getArtworkById } from "../api/api";
-import { addFavorite, isFavorite } from "../utils/favorites";
+
+import {
+  addFavorite,
+  removeFavorite,
+  isFavorite,
+} from "../utils/favorites";
 
 export default function Detail() {
   const { id } = useParams();
 
   const [artwork, setArtwork] = useState(null);
 
+  const [favorite, setFavorite] = useState(false);
+
   useEffect(() => {
     async function fetchArtwork() {
       const data = await getArtworkById(id);
+
       setArtwork(data);
+
+      setFavorite(isFavorite(data.objectID));
     }
 
     fetchArtwork();
   }, [id]);
+
+  const handleFavorite = () => {
+    if (favorite) {
+      removeFavorite(artwork.objectID);
+
+      setFavorite(false);
+
+      alert("Retiré des favoris !");
+    } else {
+      addFavorite(artwork);
+
+      setFavorite(true);
+
+      alert("Ajouté aux favoris !");
+    }
+  };
 
   if (!artwork) {
     return <p>Chargement...</p>;
@@ -46,14 +72,12 @@ export default function Detail() {
         </p>
 
         <p>
-          <strong>Culture :</strong> {artwork.culture || "Non précisée"}
+          <strong>Culture :</strong>{" "}
+          {artwork.culture || "Non précisée"}
         </p>
 
-        <button
-          onClick={() => addFavorite(artwork)}
-          disabled={isFavorite(artwork.objectID)}
-        >
-          {isFavorite(artwork.objectID)
+        <button onClick={handleFavorite}>
+          {favorite
             ? "Déjà en favoris"
             : "Ajouter aux favoris"}
         </button>

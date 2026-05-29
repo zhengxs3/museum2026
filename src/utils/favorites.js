@@ -5,19 +5,27 @@ export function getFavorites() {
 export function addFavorite(artwork) {
   const favorites = getFavorites();
 
-  const exists = favorites.find((item) => item.objectID === artwork.objectID);
+  favorites.push(artwork);
 
-  if (!exists) {
-    localStorage.setItem("favorites", JSON.stringify([...favorites, artwork]));
-  }
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
 }
 
 export function removeFavorite(id) {
-  const favorites = getFavorites();
-  const updated = favorites.filter((item) => item.objectID !== id);
-  localStorage.setItem("favorites", JSON.stringify(updated));
+  const favorites = getFavorites().filter(
+    (item) => item.objectID !== id
+  );
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
 }
 
 export function isFavorite(id) {
-  return getFavorites().some((item) => item.objectID === id);
+  return getFavorites().some(
+    (item) => item.objectID === id
+  );
 }
